@@ -12,4 +12,9 @@ COPY_GATE="$HOME/.agents/skills/buyer-audit/scripts/copy_gate.py"
 if [ -f .buyer-audit.json ] && [ -f "$COPY_GATE" ]; then
   python3 "$COPY_GATE" check || exit 1
 fi
+# Diff-scoped antipattern gate (~/.agents/scripts/diff-lint.py): checks added lines only.
+DIFF_LINT="$HOME/.agents/scripts/diff-lint.py"
+if [ -f "$DIFF_LINT" ]; then
+  python3 "$DIFF_LINT" check --staged || exit 1
+fi
 exit 0
