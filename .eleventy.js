@@ -97,6 +97,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("fonts");
   eleventyConfig.addPassthroughCopy("files");
   eleventyConfig.addPassthroughCopy("favicon.svg");
+  eleventyConfig.addPassthroughCopy("sitemap.xml");
 
   eleventyConfig.addFilter("readableDate", (dateObj) => {
     if (!dateObj) return "";
