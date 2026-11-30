@@ -1,6 +1,7 @@
 const Image = require("@11ty/eleventy-img");
 const path = require("path");
 const fs = require("fs");
+const { execFileSync } = require("child_process");
 
 async function imageShortcode(src, alt, sizes = "100vw", widths = [400, 800, 1200], classes = "") {
   let metadata = await Image(src, {
@@ -22,6 +23,35 @@ async function imageShortcode(src, alt, sizes = "100vw", widths = [400, 800, 120
   return Image.generateHTML(metadata, imageAttributes);
 }
 
+// Article figure: responsive image with alt, width and height, and an optional caption.
+async function figureShortcode(src, alt, caption = "", loading = "lazy") {
+  if (!alt) throw new Error(`figure: alt text missing for ${src}`);
+  const metadata = await Image(src, {
+    widths: [700, 1400],
+    formats: /\.png$/i.test(src) ? ["webp", "png"] : ["webp", "jpeg"],
+    outputDir: "./_site/img/",
+    urlPath: "/img/"
+  });
+  const img = Image.generateHTML(metadata, {
+    alt,
+    sizes: "(min-width: 46rem) 42rem, 100vw",
+    loading,
+    decoding: loading === "eager" ? "sync" : "async",
+    ...(loading === "eager" ? { fetchpriority: "high" } : {}),
+  });
+  const cap = caption ? `<figcaption>${caption}</figcaption>` : "";
+  return `<figure class="article-figure">${img}${cap}</figure>`;
+}
+
+// Last commit date of a file (sitemap lastmod). Falls back when git history is missing (shallow CI clone).
+function gitLastModified(inputPath, fallback) {
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", inputPath], { encoding: "utf8" }).trim();
+    if (out) return out;
+  } catch (e) {}
+  return fallback;
+}
+
 module.exports = function (eleventyConfig) {
   // Never publish locally archived blog material.
   eleventyConfig.ignores.add("blog/**");
@@ -30,6 +60,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.ignores.add("CLAUDE.md");
   eleventyConfig.ignores.add("ReadME.MD");
   eleventyConfig.addNunjucksAsyncShortcode("image", imageShortcode);
+  eleventyConfig.addNunjucksAsyncShortcode("figure", figureShortcode);
 
   // Custom markdown-it plugin to transform markdown images to optimized images
   eleventyConfig.amendLibrary("md", (mdLib) => {
@@ -97,7 +128,25 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("fonts");
   eleventyConfig.addPassthroughCopy("files");
   eleventyConfig.addPassthroughCopy("favicon.svg");
-  eleventyConfig.addPassthroughCopy("sitemap.xml");
+  // Article covers keep a stable URL for og:image.
+  eleventyConfig.addPassthroughCopy("writing/*/cover.jpg");
+
+  // Dates are calendar days (LinkedIn shows the day only): format in UTC.
+  eleventyConfig.addFilter("isoDay", (d) => new Date(d).toISOString().slice(0, 10));
+  eleventyConfig.addFilter("longDate", (d) =>
+    new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }));
+  // Atom wants a full timestamp: noon UTC keeps the same calendar day in US and EU time zones.
+  eleventyConfig.addFilter("atomDate", (d) => new Date(d).toISOString().slice(0, 10) + "T12:00:00Z");
+  eleventyConfig.addFilter("lastmod", (item) =>
+    item.data.lastmod || (item.data.tags || []).includes("writing")
+      ? new Date(item.data.lastmod || item.date).toISOString().slice(0, 10)
+      : gitLastModified(item.inputPath, new Date().toISOString().slice(0, 10)));
+  // Feed readers need absolute links and image sources.
+  eleventyConfig.addFilter("absoluteUrls", (html, base) =>
+    String(html)
+      .replace(/(\s(?:href|src))="\/(?!\/)/g, `$1="${base}/`)
+      .replace(/(\ssrcset)="([^"]*)"/g, (m, attr, v) =>
+        `${attr}="${v.replace(/(^|,\s*)\/(?!\/)/g, `$1${base}/`)}"`));
 
   eleventyConfig.addFilter("readableDate", (dateObj) => {
     if (!dateObj) return "";

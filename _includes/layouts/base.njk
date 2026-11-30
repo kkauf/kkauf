@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {%- set canonicalUrl = site.url ~ page.url %}
+    {%- set ogImage = site.url ~ (socialImage or site.defaultSocialImage) %}
+    <title>{{ title }} | Konstantin Kaufmann</title>
+    <meta name="description" content="{{ description }}">
+    <link rel="canonical" href="{{ canonicalUrl }}">
+    <link rel="alternate" type="application/atom+xml" href="/writing/feed.xml">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/img/25Nov.jpeg">
+
+    <meta property="og:type" content="{{ ogType or 'website' }}">
+    <meta property="og:site_name" content="Konstantin Kaufmann">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ canonicalUrl }}">
+    <meta property="og:image" content="{{ ogImage }}">
+    {%- if ogType == 'article' %}
+    <meta property="article:published_time" content="{{ page.date | isoDay }}">
+    <meta property="article:author" content="Konstantin Kaufmann">
+    {%- endif %}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ title }}">
+    <meta name="twitter:description" content="{{ description }}">
+    <meta name="twitter:image" content="{{ ogImage }}">
+    {%- if ogType == 'article' %}
+    {%- set pubDay = page.date | isoDay %}
+    {%- set jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": title,
+        "description": description,
+        "datePublished": pubDay,
+        "author": { "@type": "Person", "name": "Konstantin Kaufmann", "url": site.url ~ "/" },
+        "url": canonicalUrl,
+        "mainEntityOfPage": canonicalUrl,
+        "image": ogImage,
+        "sameAs": linkedin
+    } %}
+    <script type="application/ld+json">{{ jsonLd | dump | safe }}</script>
+    {%- endif %}
+
+    <link rel="preload" href="/fonts/PPNeueMontreal-Book.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/PPNeueMontreal-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <nav class="nav" aria-label="Main">
+            <a class="nav-name" href="/">Konstantin Kaufmann</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+            <div class="nav-links" id="nav-links">
+                <a href="/#about">About</a>
+                <a href="/#recent-work">Recent work</a>
+                <a href="/#onesomatic">OneSomatic</a>
+                <a href="/#work">Experience</a>
+                <a href="/writing/"{% if page.url == "/writing/" %} aria-current="page"{% else %} aria-current="true"{% endif %}>Writing</a>
+                <a href="/#work-with-me">Work with me</a>
+                <a href="/#contact">Contact</a>
+                <a class="nav-cv" href="/files/konstantin-kaufmann-cv.pdf">CV (PDF)</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+{{ content | safe }}
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap footer-line">
+            <p>Konstantin Kaufmann, Cazenovia, NY (near Syracuse)</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    {% include "analytics.njk" %}
+</body>
+
+</html>

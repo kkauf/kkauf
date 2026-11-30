@@ -1,0 +1,116 @@
+---json
+{
+  "layout": "layouts/article.njk",
+  "tags": "writing",
+  "title": "Why AI didn't make your product team faster",
+  "description": "Product development has never been as fast as it is today. Most companies still don’t feel it. AI removed one bottleneck: producing the work.",
+  "date": "2026-10-23",
+  "permalink": "/writing/why-ai-didnt-make-your-product-team-faster/",
+  "linkedin": "https://www.linkedin.com/pulse/why-ai-didnt-make-your-product-team-faster-konstantin-g-m-kaufmann-m4hjc/",
+  "socialImage": "/writing/why-ai-didnt-make-your-product-team-faster/cover.jpg",
+  "cover": {
+    "src": "writing/why-ai-didnt-make-your-product-team-faster/cover.jpg",
+    "alt": "Cover: a funnel. About 30% more code goes in, review and decisions narrow it, and finished work shows no measurable rise."
+  }
+}
+---
+<p>Product development has never been as fast as it is today. Most companies still don’t feel it. AI removed one bottleneck: producing the work. What slows teams down now is how they divide their work, and how little time they spend with their users. These are the failure points, and what to do about them.</p>
+
+<h2>Building alone is fast</h2>
+
+<p>Before I went out on my own, I led product teams at N26 and Urban Sports Club. For the last two years, I had the luxury of working at my own pace on my own products. There has never been a better time to start a greenfield product. The first idea is developed and refined in minutes. The first prototype can be out that same day. SEO and marketing copy take a few hours more. Agents write articles that position you against competitors, and Google’s AI Overviews list them a few days later.</p>
+
+<p>Here are my own numbers. Since August 2025, I have built OneSomatic, practice software for somatic practitioners, with AI coding agents. In May 2026, about 7 changes a day landed in production. In October, it was about 54 a day. Four of October’s 1,249 changes had to be reverted.</p>
+
+<p>So the tools work. Why aren’t teams shipping more user value to production? What’s stopping them?</p>
+
+<h2>The data says teams aren’t faster</h2>
+
+<p>A 2026 Harvard study looked at firms after they adopted AI coding agents. The firms produced about 30% more code, “yet finished work did not measurably rise”. A pull request took 49% longer to merge. Faros AI tracked 22,000 developers over two years. When teams moved to heavy AI use, the median time a pull request spent in review rose more than fivefold.</p>
+
+<p>The code is there. It waits for people.</p>
+
+<h2>Your own context window is small</h2>
+
+<p>AI is incredibly good at producing documents and artifacts, code included. They are longer, more detailed and, in many cases, better than what a human would write. Reviewing them becomes an almost superhuman task. It turns out our own context window is pretty small.</p>
+
+<p>Here is a day I’ve heard described, in some version, by many product people I know. Reviewing a 10-page document takes 2 hours of focused work. Add Slack messages, a standup and a staff meeting, and it takes 4. By lunchtime, you’ve barely made a dent in the project, juggled 3 stakeholders and lost focus several times.</p>
+
+<p>All the while, your agents chop away at requirements nobody has really thought through, and the 3pm marketing meeting is still unprepared. At this point, the urge to open Claude Code and type “prepare a short deck for the marketing meeting where I present progress on [project]” is irresistible.</p>
+
+<p>At 4pm, the PM walks into the team meeting to present the priorities for the next sprint. They are no better prepared than at 10am. To be frank: that meeting could have been an email. Priorities are roughly the same. The backlog got reshuffled. And it’s still not clear what it would take to roll out the pricing experiment the team has talked about for weeks.</p>
+
+<h2>The old failures, now with AI</h2>
+
+<p>These failures are as old as knowledge work:</p>
+
+<ul>
+  <li>Focus broken by ad-hoc demands and schedules.</li>
+  <li>Shortcuts taken to meet outside requirements or deadlines.</li>
+  <li>Too little critical, slow (system-2) thinking.</li>
+</ul>
+
+<p>What changed with AI:</p>
+
+<ul>
+  <li>Nobody had to take notes. The AI did.</li>
+  <li>The PM didn’t spend an hour filling in a slide template. They spent an hour prompting Claude, because the first draft just didn’t “feel” right.</li>
+  <li>The engineers are more frustrated than ever. They don’t solve hard coding problems anymore. They review agents’ “AI slop”.</li>
+  <li>The designer worries about their job, because the PM now brings mockups to meetings that look as good as theirs. No user has seen those mockups yet.</li>
+</ul>
+
+<h2>When code is cheap, what is the bottleneck?</h2>
+
+<p>Anthropic’s Claude Code team recently wrote about how code review became their bottleneck (“How the Claude Code team does code review”, October 15, 2026). In Anthropic’s monorepo, changes landing per day went from about 2,500 in May to more than 30,000 in September. No team of humans reads code line by line at that rate.</p>
+
+<p>So they moved most of the reading to machines and kept humans on the risky changes and the decisions. From June to September, merged pull requests to Claude Code more than doubled, and the share that had to be reverted fell by more than 40 percent.</p>
+
+<p>What interests me more than their solution is how they got there. They treated their own engineers as the users and code review as the product. That is design thinking: empathize, define the problem, ideate, prototype, test with real users. When producing and testing code is no longer the bottleneck, the first two steps and the last one are. Agents help a lot with ideas and prototypes. They can’t sit with your users for you.</p>
+
+<h2>My own bottleneck was me</h2>
+
+<p>In my own product, I hit the same wall. The agents were waiting for my decisions. So I sorted every change into one of three groups:</p>
+
+<ul>
+  <li><strong>Ship:</strong> only we would notice it.</li>
+  <li><strong>Ship and show:</strong> a user sees it, but the flow stays the same, and a revert fixes it. Think copy, layout or styling on an important page. The agent checks desktop and mobile screenshots on staging, ships, and then shows me the before and after. I look at it once it’s live, and a revert takes minutes.</li>
+  <li><strong>Ask first:</strong> a new step for users, money, new emails or texts, new personal data, rewriting production data, or a new recurring cost above a set amount.</li>
+</ul>
+
+<p>Only the last group waits for me. Then I tested my own value as a reviewer. From October 5 to 21, agents asked me to approve 4 bug fixes. My answer changed none of them, and progress stalled while they waited for me. Since October 21, user-facing bug fixes ship without my approval.</p>
+
+<p>The next step is more confidence at scale. I want a beta group of practitioners who get changes first, and a gradual rollout to everyone else. I don’t have either yet.</p>
+
+<p>I also took a piece from Anthropic. Every pull request now answers two questions: who notices first if this breaks, and what does a revert not undo?</p>
+
+<h2>What I learned last week</h2>
+
+<p>The other half of the bottleneck is knowing what to build. I had circled my product’s positioning for weeks, with plenty of help from agents. Last Thursday, I spent two and a half hours over tea with two practitioners who teach classes and run their own practice. It was one of a series of interviews with US practitioners, and I ask everyone the same things: which tools they use, how full their practice is, and who their last three clients were.</p>
+
+<p>It became clear that “handles payments” doesn’t land with them. What they want is to be unburdened from admin, so they can develop their offering and grow the impact of their practice. After that conversation, the positioning came easily.</p>
+
+<p>That conversation reminded me why I care so much about design and copy. They are where users meet the product, and both come from knowing what the user wants. I’ve always believed a great designer creates the most value in user research and usability tests. Agents now produce a first mockup in minutes. That frees the designer’s time for the work only they can do: understand the user, and shape the interactions that have to feel right. The same goes for copy. You learn what a reader needs to hear by listening to them.</p>
+
+<h2>A great team is still a great team</h2>
+
+<p>The solutions have been with us all along. At Urban Sports Club, payment fraud cost the company a lot of money. I pulled a project team together. The BI team helped me understand where the cost came from. I led the design of the solution, the engineers shaped and built it, and the data team measured the result. Payment fraud fell by 92% in four months, which saved more than €2.2M a year. Nobody needed agents for that. Everyone knew their role.</p>
+
+<p>Whether a PM makes mockups, and how much time they spend on design, is a responsibility the team can define for itself. The same goes for which problems the engineers solve.</p>
+
+<p>When teams stop sticking to “what they know” and ask “what they need”, new options open up. The PM may get an idea across faster by spending an hour alone building a prototype than by writing a 10-page document. The designer may de-risk an interaction, such as pre-filling a form after a document upload, by having Claude add an OCR model to their prototype. And the engineers may do the most good by teaching their team to use agents that ground their proposals in the codebase.</p>
+
+<p>That small change in the sign-up flow never needed a meeting about whether the designer was allowed to propose it. It never needed a 10-page document from the PM explaining exactly how data from a PDF gets written to a database. And it certainly didn’t need engineers in a meeting assigning story points or comparing arbitrary t-shirt sizes.</p>
+
+<h2>Three things to change this week</h2>
+
+<ol>
+  <li>Sort every change into ship, ship and show, and ask first. Approve only the last group by hand. Improve your guardrails over time with post-mortems.</li>
+  <li>Make every pull request safer to undo, and have it answer: who notices first if this breaks, and what does a revert not undo?</li>
+  <li>Before agents build a feature or change copy you “believe” adds user value, someone on the team talks to a user about it. The same goes for any feature built on assumptions about a user nobody has met.</li>
+</ol>
+
+<p>Give a great team dozens of agents, and they can do amazing things. What it takes is what it always took, and it is as simple as it is complicated: a group of experts, each proficient in their domain, working together towards a common goal.</p>
+
+<hr>
+
+<p>Sources: Addy Osmani, Morgan Westlee Lunt and Qing Wang, “How the Claude Code team does code review”, claude.dev, October 15, 2026, https://claude.dev/blog/solving-code-review-at-anthropic/ · Fiona Chen and James Stratton (Harvard), “Artificial Intelligence in the Firm: Bottlenecks in Software Production”, working paper, August 4, 2026, https://fion.ac/jellyfish.pdf · Faros AI, “AI Engineering Report 2026”, 2026, https://www.faros.ai/research/ai-acceleration-whiplash</p>

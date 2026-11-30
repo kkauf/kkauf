@@ -1,0 +1,29 @@
+---
+permalink: /writing/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Konstantin Kaufmann: Writing</title>
+  <link href="{{ site.url }}/writing/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="{{ site.url }}/writing/" rel="alternate" type="text/html"/>
+  <id>{{ site.url }}/writing/</id>
+  {%- set newest = collections.writing | last %}
+  <updated>{{ newest.date | atomDate }}</updated>
+  <author>
+    <name>Konstantin Kaufmann</name>
+    <uri>{{ site.url }}/</uri>
+  </author>
+  {%- for post in collections.writing | reverse %}
+  {%- set absUrl = site.url ~ post.url %}
+  <entry>
+    <title>{{ post.data.title | escape }}</title>
+    <link href="{{ absUrl }}" rel="alternate" type="text/html"/>
+    <id>{{ absUrl }}</id>
+    <published>{{ post.date | atomDate }}</published>
+    <updated>{{ (post.data.lastmod or post.date) | atomDate }}</updated>
+    <summary>{{ post.data.description | escape }}</summary>
+    <content type="html">{{ post.templateContent | absoluteUrls(site.url) | escape }}</content>
+  </entry>
+  {%- endfor %}
+</feed>

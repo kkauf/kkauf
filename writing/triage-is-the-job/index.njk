@@ -1,0 +1,84 @@
+---json
+{
+  "layout": "layouts/article.njk",
+  "tags": "writing",
+  "title": "Triage is the job",
+  "description": "Fixing a bug got really cheap with AI producing the code. But deciding which bug matters, and getting teams to agree on it, is still hard.",
+  "date": "2026-11-20",
+  "permalink": "/writing/triage-is-the-job/",
+  "linkedin": "https://www.linkedin.com/pulse/triage-job-konstantin-kaufmann-0tpof/",
+  "socialImage": "/writing/triage-is-the-job/cover.jpg",
+  "cover": {
+    "src": "writing/triage-is-the-job/cover.jpg",
+    "alt": "Cover: a grid of checked tickets and a chat that ends with the line “I did not check.”"
+  }
+}
+---
+<p>Fixing a bug got really cheap with AI producing the code. But deciding which bug matters, and getting teams to agree on it, is still hard.</p>
+
+<p>The bug that taught me this was at a bank. Customers would call, confused, saying they were charged a fee for an ATM withdrawal abroad. But the card’s value proposition was: free ATM withdrawals wherever you travel. Customer Service would refund without a fuss, but it cost us and customers time we didn’t have.</p>
+
+<h2>How the bug and I found each other</h2>
+
+<p>I’m obsessed with how customers experience products because that’s where I started my career: I joined the European fintech N26 in customer service in 2017.</p>
+
+<p>N26 was growing so rapidly at the time that the customer service department I joined quickly moved to a highrise building on Kurfürstendamm that was in a desolate state, and about to be fully remodeled. But until then, it was good enough for us. We could paint every wall the way we desired, and I could take my seat overlooking the fanciest shops Berlin had to offer. We were in the building while they were working on the core renovation, moving floors even, and eventually leaving the building entirely. Borrowed time all along!</p>
+
+{% figure "writing/triage-is-the-job/n26-office.jpg", "An office reception with a turquoise wall that reads “The first bank you’ll love.”", "The office in the Ku'damm Karree tower, August 2018" %}
+
+<p>What a truly miraculous startup time that was! But you can imagine: when a company grows so rapidly that it will use an abandoned building as an office, its product might have some rough edges as well. That was the reality I was confronted with pretty quickly during my work - people who contacted us did so about what I’d learn were bugs, missing features, poor documentation, falsely set expectations.</p>
+
+<p>I became obsessed with the idea of how to solve them. And when a PM stepped onto the stage at the first “Friday celebration” I attended, they looked like a unicorn to me. This was the job I wanted! And I got the job, less than a year later, after tracking every issue a customer talked to me about, whether in chat or email or on the phone.</p>
+
+<p>This work brought me to the Business Operations team I learned to love and appreciate. They, like Customer Service, are unseen heroes behind the scenes. I was brought into Operations to improve issue tracking and processes for Customer Service, but staffing shortages meant my hands were needed elsewhere: fraud prevention, issuing credit lines, dunning. I filled whichever cracks were handed to me. But improving the product remained my keenest interest, and I created my first real process flow diagram.</p>
+
+<p>From then on, every issue customer service discovered was tagged and grouped by the second level support team. There was a whole apparatus behind it: tagged calls in Salesforce, logged issues, Jira tickets, Jira Service Desk. And those tickets reached me as a list I could triage: by impact to customer experience, by cost to customer service, and by frequency of occurrence. The missing piece for me at the time was: what’s the cost to fix this? Some issues were easy, others not so much. I’d start learning about that as I walked over to the engineers daily, and most of the issues had to do with payments. Because, let’s face it: at a bank, a button being visually misaligned is never as bad as, say, a customer being charged for a cash withdrawal that’s supposed to be free to them.</p>
+
+<h2>One line of code</h2>
+
+<p>That issue would be the one that had me join the Payments Team as a Junior PM soon. At the time, the payments team couldn’t figure out what the issue was easily.</p>
+
+<p>But I found it. By obsessing over data and patterns, I found out that withdrawals from certain ATM brands abroad were missing a data field, the country code. It was 0 or null. Not 616=“Poland” or 440=“Lithuania”. And kind of hard to find in a JSON column in a database.</p>
+
+{% figure "writing/triage-is-the-job/country-code-zeros.png", "A table of nine withdrawals abroad. The three rows with a fee have a country code of 0 or NULL.", "Withdrawals abroad: the rows with a fee are the rows with an empty country code (illustration)" %}
+
+<p>That was a single-line change in the codebase. Not a big deal for engineering to fix - IF they know what to fix. And that’s the whole issue. I believe that anybody on the payments team would have been able to identify that issue, given enough time. But time is defined by priority. And priority is defined by…? Us business leaders.</p>
+
+<p>Years later, at Urban Sports Club, payment-related fraud fell 92% in four months, once we made a missing collections process the priority.</p>
+
+<h2>The fix got cheaper</h2>
+
+<p>AI makes us so much faster. But there’s also more noise than ever. The more we take ourselves out of the loop in a product, the more we are in the critical path of agents. Some decisions require us. We cannot delegate everything. Agents still make mistakes - many!</p>
+
+<p>The work itself is cheap now. Revolut says it cut its AI coding inference costs by about 90% by hosting the model itself (<a href="https://www.theregister.com/ai-and-ml/2026/11/03/british-fintech-revolut-slashes-ai-coding-costs-10x-by-cutting-out-claude-and-going-self-hosted/5307345">The Register, Nov 3, 2026</a>). In OneSomatic, the practice software I build for somatic practitioners, agents fix the clear-cut bugs immediately: a wrong number, an action that runs twice. For example, on Nov 3 a release check found that a reschedule could leave two live bookings. A query on production sized it before anyone wrote a fix: 16 reschedules, no client booking affected. The fix was live in under 6 hours, with a test that now runs on every pull request. Clear.</p>
+
+<h2>Where agents stop</h2>
+
+<p>The larger and more complex a business gets, the more difficult effective triage becomes. In fact, I’ve noticed in the context of OneSomatic that while agents are extremely effective at solving bugs, and one might be inclined to hand off the process of resolving them entirely to them, they often fail to see the bigger picture.</p>
+
+{% figure "writing/triage-is-the-job/agent-chat.png", "A chat in which an agent reports 14 fixed bugs and, asked what five rescheduling bugs have in common, answers that it did not check.", "An invented chat between me and an agent" %}
+
+<p>What roadmap item does a bug relate to? What larger and more impactful change could solve a whole class of issues? How do bugs relate to one another, and what part of the product is broken? Humans are uniquely good at this type of critical thinking. LLMs are not (yet). The philosopher Toby Ord sees the same line in mathematics: “While current AI systems are starting to automate mathematical proof, there is currently very little evidence that they can ask powerful questions or find profound new fields of mathematical enquiry.” (<a href="https://www.tobyord.com/writing/mathematics-is-more-than-proof">Ord, 2026</a>) There seems to be a moving frontier of a class of issues agents can resolve themselves, and where a bug needs Product Managers and business functions to be understood and triaged properly.</p>
+
+{% figure "writing/triage-is-the-job/bug-tree.png", "A diagram: ten bugs, three themes, and one priority, clients manage their own bookings.", "Bugs, themes and one roadmap priority" %}
+
+<p>Agents are notoriously bad at discovering usability problems - they work differently than us, even if we send them to work through a user flow with screenshots. Two researchers from Microsoft’s UX research team tested three AI tools for UX reviews and concluded that they “are not yet ready to replace human reviewers entirely” (<a href="https://medium.com/uxr-microsoft/why-ai-tools-are-not-ready-to-replace-human-heuristic-evaluations-yet-e56a143c0967">Ianni and Hillman, 2025</a>). At OneSomatic, when a practitioner writes “I couldn’t figure out how/where to do it”, that’s a product decision, and it’s mine to make.</p>
+
+<p>I expected that. So before we opened our new practitioner portal, I ran a usability test with a practitioner. She found 37 things to improve, most of them small. Our agents’ QA had flagged none of them. Six days later, 22 were fixed. Then we built a benchmark: a simulated practitioner walks the same tasks, and a second agent judges what she runs into. It now finds about 6 in 10 of those 37 issues. We tuned it on issues we already knew, so on new ones it will find fewer. Agents get closer, but the last part still takes a real person.</p>
+
+<h2>The old skill</h2>
+
+<p>In product organizations, this unfortunately means that we’re back to the same old problem we learned to love: too much work, too little capacity on the team. Google’s DORA research team sums up its 2025 report like this: “AI’s primary role is as an amplifier, magnifying an organization’s existing strengths and weaknesses.” (<a href="https://dora.dev/dora-report-2025/">DORA, 2025</a>) And the old skills of triaging remain as important as ever: what’s the impact (cost to users, cost to business), what’s the cost of fixing it, and what’s the tradeoff of prioritizing this? What work is NOT getting done? We need to get both the team to agree, and the organization to buy-in. And global priorities might need to shift, sometimes, to accommodate that work.</p>
+
+<p>This translation work remains at the heart of Product Managers’ jobs. AI cannot take that off our shoulders, and maybe never will. We’re the communicators, the shuttles, the diplomats, and the glue that binds the largest strategic initiative with the smallest bug a customer service agent noticed.</p>
+
+<p>This is the work I do as a Fractional Head of Product for funded B2B startups, up to 20 hours a week. Each engagement runs on a fixed plan: priorities agreed in writing by week two, the first changes shipped by week four. If triage is where your team gets stuck, send me a message.</p>
+
+<h2>Sources</h2>
+
+<ul>
+  <li>Toby Ord, <a href="https://www.tobyord.com/writing/mathematics-is-more-than-proof">Mathematics is Much More than Proof</a>, August 2026</li>
+  <li>Jackie Ianni and Serena Hillman (Microsoft), <a href="https://medium.com/uxr-microsoft/why-ai-tools-are-not-ready-to-replace-human-heuristic-evaluations-yet-e56a143c0967">Why AI Tools Are Not Ready to Replace Human Heuristic Evaluations — Yet</a>, March 2025</li>
+  <li>DORA (Google Cloud), <a href="https://dora.dev/dora-report-2025/">State of AI-assisted Software Development 2025</a></li>
+  <li>The Register, <a href="https://www.theregister.com/ai-and-ml/2026/11/03/british-fintech-revolut-slashes-ai-coding-costs-10x-by-cutting-out-claude-and-going-self-hosted/5307345">British fintech Revolut slashes AI coding costs 10x by cutting out Claude and going self-hosted</a>, Nov 3, 2026</li>
+</ul>

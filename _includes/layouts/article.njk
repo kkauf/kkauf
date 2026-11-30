@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+ogType: article
+---
+<article class="article">
+    <header class="article-header">
+        <p class="article-kicker"><a href="/writing/">Writing</a></p>
+        <h1>{{ title }}</h1>
+        <p class="article-meta">Konstantin Kaufmann · <time datetime="{{ page.date | isoDay }}">{{ page.date | longDate }}</time></p>
+        {% figure cover.src, cover.alt, "", "eager" %}
+    </header>
+    <div class="article-body">
+{{ content | safe }}
+    </div>
+</article>

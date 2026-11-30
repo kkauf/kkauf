@@ -40,6 +40,7 @@
                 <a href="#recent-work">Recent work</a>
                 <a href="#onesomatic">OneSomatic</a>
                 <a href="#work">Experience</a>
+                <a href="/writing/">Writing</a>
                 <a href="#work-with-me">Work with me</a>
                 <a href="#contact">Contact</a>
                 <a class="nav-cv" href="/files/konstantin-kaufmann-cv.pdf">CV (PDF)</a>
@@ -386,40 +387,7 @@
     </main>
 
     <script src="/js/main.js"></script>
-    <script>
-      // Analytics. Own and agent visits are left out: open the site once with ?internal=1
-      // in a browser to switch counting off there (?internal=0 switches it on again).
-      (function () {
-        var ID = 'G-FWGDF1ZTLH';
-        try {
-          var q = new URLSearchParams(location.search);
-          if (q.get('internal') === '1') localStorage.setItem('kk_internal', '1');
-          if (q.get('internal') === '0') localStorage.removeItem('kk_internal');
-          if (localStorage.getItem('kk_internal') === '1' || navigator.webdriver) return;
-        } catch (e) {}
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-        document.head.appendChild(s);
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        window.gtag = gtag;
-        gtag('js', new Date());
-        gtag('config', ID);
-        // Contact actions as named events (key events in GA).
-        document.addEventListener('click', function (ev) {
-          var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
-          if (!a) return;
-          var h = a.getAttribute('href') || '', name = '';
-          if (/\.pdf(\?|#|$)/i.test(h)) name = 'cv_download';
-          else if (/^https?:\/\/(www\.)?cal\.com\//i.test(h)) name = 'book_call';
-          else if (/^mailto:/i.test(h)) name = 'email_click';
-          else if (/^tel:/i.test(h)) name = 'phone_click';
-          else if (/^https?:\/\/(www\.)?linkedin\.com\//i.test(h)) name = 'linkedin_click';
-          if (name) gtag('event', name, { link_url: a.href, transport_type: 'beacon' });
-        }, true);
-      })();
-    </script>
+    {% include "analytics.njk" %}
 </body>
 
 </html>

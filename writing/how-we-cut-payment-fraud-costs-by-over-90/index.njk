@@ -1,0 +1,113 @@
+---json
+{
+  "layout": "layouts/article.njk",
+  "tags": "writing",
+  "title": "How we cut payment fraud costs by over 90%",
+  "description": "My payments team cut payment fraud costs by over 90% at Urban Sports Club, which saved more than €2.2M a year. The fix took 6 to 8 weeks.",
+  "date": "2026-11-03",
+  "permalink": "/writing/how-we-cut-payment-fraud-costs-by-over-90/",
+  "linkedin": "https://www.linkedin.com/pulse/how-we-cut-payment-fraud-costs-over-90-konstantin-kaufmann-yh7jf/",
+  "socialImage": "/writing/how-we-cut-payment-fraud-costs-by-over-90/cover.jpg",
+  "cover": {
+    "src": "writing/how-we-cut-payment-fraud-costs-by-over-90/cover.jpg",
+    "alt": "Cover: the article title next to a portrait of Konstantin Kaufmann, smiling."
+  }
+}
+---
+<p>My payments team cut payment fraud costs by over 90% at Urban Sports Club, which saved more than €2.2M a year. The fix took 6 to 8 weeks. But the problem had been there for years.</p>
+
+<p>One thing up-front: what is interesting here to me is not so much the specific fix, but rather why a problem that everyone knew about waited for years, and what finally moved it. The results are clear, and both the Finance and BI teams measured them: we were able to recover a significant amount of membership fees, plus the fee we paid to our payment processor for each reversed debit.</p>
+
+<h2>Members could stop paying and keep training</h2>
+
+<p>Urban Sports Club is an aggregator platform for sports and wellness offerings. At my time there, it was one of the largest of its kind in Europe. In 2025, Wellhub (formerly Gympass), a global corporate wellbeing platform, acquired Urban Sports Club. Members would get access to a vast number of venues locally and across Europe, and the membership was well-loved by users and partners alike.</p>
+
+<p>Many of our members paid their monthly membership by SEPA direct debit. In Germany, direct debit is the default for recurring bills, and about a third of all cashless payments are direct debits, a procedure German banks introduced in 1964. EU law lets a payer reclaim a direct debit within 8 weeks, without giving a reason. Ironically, my previous employer, N26, was revolutionizing online banking in Germany - the source of most of these chargebacks - and let its customers reverse a direct debit with a few taps in the app.</p>
+
+<p>That rule allowing direct debit reversal protects consumers, and I think it is a good rule. It’s much like a chargeback on your credit card for a transaction you didn’t authorize - but since it runs on your bank account number (IBAN), there’s no card to re-issue. Instead, the payer can tell their bank to block that merchant. The issue was: our home-baked membership system basically ignored the reversal. A member could reverse the debit at their bank and keep training, because the system had no membership state resulting from “unpaid transactions”. The membership simply stayed active, and people gladly went about their Pilates sessions. Either intentionally, or completely unaware that their membership was still trying to charge their long-forgotten and now closed bank account.</p>
+
+<p>Card payments had a smaller version of the same gap. When a card expired or stopped working, the app never asked for a new one, so that membership stayed active as well. Again - great for members, and one of the lesser worries for a company adding dozens of signups daily and expanding aggressively across Europe.</p>
+
+<p>On paper, all the rules to prevent such abuse were there, and diligently implemented by an excellent legal team in the years prior. Our terms charged €2.50 for a returned debit, even after “an unjustified objection by the account holder”. Since at least 2019, they also banned account sharing and allowed us to block an account while we checked a suspected breach.</p>
+
+<p>The gap was the product: no team had ever implemented any of those rules. No Product Manager had ever prioritized the changes the product needed in order to act on, and not just listen to, missed payments, shared accounts, and systematic abuse of our friend referral feature.</p>
+
+<p>This is not only an Urban Sports Club problem. Recurly expected failed payments to cost subscription companies $129 billion in 2025. Every subscription business has some version of this leak.</p>
+
+<p>And: this is not only a payments problem. Getting another department to work on something that’s on your agenda but not theirs is probably one of the hardest problems organizations face - and the bigger they are, the bigger this problem gets.</p>
+
+<h2>Why the fix waited years</h2>
+
+<p>The problem had been around for years, and nobody tackled it. Looking back, I see three reasons.</p>
+
+<p>Firstly, growth. I joined Urban Sports Club in April of 2020. Anything striking about that date? Yes, COVID. For a sports company. Before COVID hit, growth was all that mattered. And the company was doing great. That became pretty hard when yoga studios were forced to shut down, gyms and pools remained closed, and suddenly digital content delivery was top of mind - to keep those subscriptions active and members engaged with Urban Sports Club.</p>
+
+<p>Secondly, the big one: Nobody owned the leak. Finance saw the losses, and team members probably banged their heads against the wall seeing the fraud numbers. But the product teams owned the code, the “member experience”. They were not even aware of the issue, or how much it cost at the end of the day. Melissa Perri calls this the build trap: a company measures its success by what it ships, not by the outcomes it creates. Our product teams were measured on what they shipped, and the leak never showed up in those numbers. Finance saw it. A company adding products, team members, and markets at a breathtaking pace always has gaps in ownership, and this was one of them.</p>
+
+<p>And third: Nobody wanted to touch the system. Memberships lived in a legacy monolith. The number of “let’s move to microservices” talks given in the company was staggering at that point. Rightly, many CTOs dismissed it - growth matters more than the promises of clean domain ownership for product teams. Much of the monolith’s code had no tests, and “never change a running system” also applied to this miraculous piece of engineering. It came from Somuchmore, a Berlin rival that Urban Sports Club had taken over years earlier, and it had survived more than one merger. Understandably, engineers feared touching this dark piece of engineering history in PHP. Changes there could easily break billing for every member, without anybody catching the failure in time.</p>
+
+<p>Earlier ideas to fix it were written off as “not important enough” or “too complex”. The worries were about members, too: would we lose members, and would there be a backlash? This had to be done “right”.</p>
+
+<p>And it never got the priority to be done “right”. At least not for the product team that was hard at work making a payment system in that same monolith - written as an MVP to get a product out the door - for millions of euros in partner payouts per month.</p>
+
+<h2>What changed</h2>
+
+<p>Two weeks after I started, I went on short-time work, because COVID had closed the gyms and studios. From then on, costs mattered.</p>
+
+<p>In July 2020, a new CFO joined. When we were back in the office in 2021, I asked her what the most impactful thing was that my team could do. She named payment fraud, and it became her initiative and our project. She championed the project, and I am grateful for that to this day. It gave me the cover I needed to run it, even though it was not something that drove our CPO’s KPIs. And to me, that is the bigger problem for organizations, and one I am very passionate about: work that matters to the company but sits outside the KPIs of the team that has to do it.</p>
+
+<p>I think it helped that we were both new. Neither of us had heard “too complex” for years. Still, I heard plenty of “you won’t ever get this done” from colleagues who were there for previous attempts. “It’s impossible”. “Many have tried before”. But also: “if you’re able to fix this, you’ll be our superstar!”.</p>
+
+<p>Under fresh leadership in Product, Technology and Finance, Urban Sports Club had just started with OKRs. I was one of the OKR champions, because I had used them at N26. This was a golden opportunity to address the challenge I named earlier: it’s so hard in larger organizations to get a piece of cross-team dependency on the roadmap. So we turned the fraud number into one OKR that Finance shared with the payments team I led as product owner at the time. That number was pretty exciting.</p>
+
+<p>The shared goal also meant that weeks of work without a visible feature were fine, because everyone looked at the same number. It also meant that we were able to have the BI team help us identify the sources of fraud, and how they related to product gaps. Because it wasn’t immediately clear what was going on in the product when we heard “fraud”. That can mean a lot of things - and it turns out, it meant a lot of things: reversed direct debits, expired cards, and abuse of our Free Trial and our friend referral feature. One IBAN could sit behind many users, often with fake names, and reverse all of their debits.</p>
+
+<p>The problem looked complex, and everyone thought it was - it had a bit of a halo around it. Dave Snowden’s Cynefin framework draws a useful line here. In a complicated problem, analysis and expertise reveal cause and effect. In a complex one, cause and effect only make sense in hindsight. Ours was complicated: once BI had done the analysis, every source of fraud pointed to a product gap we knew how to close.</p>
+
+<h2>Tests first, then the fixes</h2>
+
+<p>Before we changed anything, the payments team wrote tests around the membership system. That took longer than I wanted, because the monolith was hard to work on. It was also one of the harder things for me to understand as a PM at the time - just fix the system already! Once we had enough test coverage and the testing environment was ready to give us confidence in our changes, the system was safe for the necessary fixes. From kickoff with the BI and Finance team until the fraud numbers fell, it took 6 to 8 weeks.</p>
+
+<p>For me, the numbers at Finance were the bug. The fix itself was close to trivial:</p>
+
+<ul>
+  <li>Hotfix: we blocked any bank account right away that paid for more members than we assumed a household would have.</li>
+  <li>A chargeback or failed payment paused the membership at once. For that, the system got new membership states - pausing memberships had been possible since COVID, but nothing allowed for a membership to be suspended temporarily due to lacking payments.</li>
+  <li>Together with the Customer Care team, we designed reminder emails for missed payments, and then a dunning process with the Finance team.</li>
+  <li>After a declined payment, members could add or change their card, which we’d immediately authorize. They would not be able to add another direct debit without a clean record.</li>
+  <li>Members who came back paid for a few past months at most - this was to avoid a potential PR disaster of us claiming back hundreds or even thousands of euros of membership fees.</li>
+  <li>Unrecoverable dues were sold off to a collection agency.</li>
+  <li>Customer care was closely involved, so they could help members recover or keep their account for benign cases.</li>
+</ul>
+
+<p>This latter point was because a failed payment could come from an honest member with an expired card. We made sure that those members got back in easily, because the fear of hurting them, next to the aforementioned problems, was one of the reasons that made this fix feel so incredibly complex that it had waited for years.</p>
+
+<p>Every team had its part. Finance raised the issue, watched the numbers closely, chose the collection agency and handled legal escalations. BI helped us identify the product levers, predict the impact of fixes, and prioritize our work. My team planned the member messages, the payment features, the dunning process, and the technical handoff to the collection agency, and our engineers built them. Our PR team was on stand-by in case of any backlash.</p>
+
+<p>Five years later, Urban Sports Club’s help pages still describe this process. A failed payment suspends the membership. Once the member updates the payment method, the open fees are collected, and if that fails, the case goes to a collection partner. Today, private members can’t pay by direct debit at all. Only corporate memberships can. The company was careful in rolling out such a change given the popularity of direct debits, and an A/B test by the memberships team informed this change.</p>
+
+<h2>The abuse moved</h2>
+
+<p>When one door closes, another one tends to open. Free Trial had been on the Finance team’s radar as a vector for membership fraud - but its size only became evident when the chargeback hole was closed. Free Trial, naturally, was one of the main growth and acquisition vehicles, especially in new markets. There was no way we’d terminate it entirely. So surgical fixes had to be made, together with the memberships team, to halt its abuse, while maintaining the growth momentum it brought us.</p>
+
+<p>The next move was account sharing. My team had no frontend engineer initially, which meant having to borrow one for the payment flow changes we needed to make. The way teams’ responsibilities were cut at the time, the “app”, i.e. the user-facing part of it, was not our domain. So we were back at the problem from the start: the fix sat on another team’s roadmap. We were able to get a device limit on the roadmap of the team that owned the app. Today, the app works on one device at a time, “in order to avoid fraud”. The terms had banned account sharing since at least 2019, but a rule in the terms does little when the product can’t enforce it.</p>
+
+<p>The abuse keeps moving, though. And in late 2025, Urban Sports Club started to require GPS for check-ins, against “fraudulent check-ins”. That had been a harder one to get on the roadmap! Members still discuss account sharing openly on Reddit. The abuse never goes to zero, and every company has to decide how much loss it accepts before more checks hurt honest members.</p>
+
+<h2>Solving fraud structurally</h2>
+
+<p>Fraud is not the result of willfully ignoring issues. All too often, it’s the result of competing priorities on a roadmap. Fraud can be accepted, and often is, to support growth goals, customer satisfaction, or to maintain a status quo in how organizations work. In my experience, the following levers help move the needle for product teams structurally:</p>
+
+<ol>
+  <li>Ask Finance where the money goes. When Product teams don’t own their P&amp;L, the Finance team is their best friend to understand untapped potential to improve the bottom line. At Urban Sports Club, Finance had watched the leak for years, while the product teams didn’t even know what it cost.</li>
+  <li>Find and practice touching the systems that nobody wants to touch. Known problems wait there - test coverage improves velocity, and my teams always reserve 30% of their capacity or more to improve legacy systems.</li>
+  <li>Give problems that cross department or team responsibilities one shared goal, and bring it to the attention of leadership teams. For example: a shared OKR for Finance and Product. With one, Finance and my team shipped a fix in 6 to 8 weeks that had waited for years.</li>
+  <li>Anticipate the worst that can happen, and hedge against it. The fraud problem at Urban Sports Club was manageable. But it had a number of unknown unknowns, and we had to understand our stakeholders’ concerns to make the fix feel safe for the organization and to get buy-in. So we capped back payments at a few months, briefed customer care and kept our PR team on stand-by.</li>
+  <li>Protect honest customers and growth by understanding how your changes cause no or minimal impact to “green flows” (the paths of members who pay without problems) - so that the fear of hurting happy and loyal users does not block the fix.</li>
+</ol>
+
+<p>I now work as a Fractional Head of Product for funded B2B startups, up to 20 hours a week. If a problem like this has waited in your company for years, I am happy to talk it through. You can book a call at <a href="https://kaufmann.earth/">kaufmann.earth</a>.</p>
+
+<hr>
+
+<p>Sources: Snowden and Boone, “A Leader’s Framework for Decision Making”, Harvard Business Review, November 2007 · Melissa Perri, “Escaping the Build Trap”, 2018 · Deutsche Bundesbank, “Zahlungsverhalten in Deutschland 2023”, July 2024 · Directive (EU) 2015/2366 (PSD2), Article 77 · Regulation (EU) No 260/2012, Article 5 · N26 support, “Wie kann ich eine Lastschrift rückgängig machen?” · Recurly press release, January 9, 2024 · Urban Sports Club terms, October 2019 (Wayback Machine) · Urban Sports Club help center, “What payment options are available?” and “Can I use the app on different devices?” · Urban Sports Club partner newsroom, November 20, 2025 · Axios, “Wellhub acquires Urban Sports Club”, September 9, 2025</p>
