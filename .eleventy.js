@@ -127,6 +127,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("img");
   eleventyConfig.addPassthroughCopy("fonts");
   eleventyConfig.addPassthroughCopy("files");
+  eleventyConfig.addPassthroughCopy("_redirects"); // Cloudflare Pages redirects
   eleventyConfig.addPassthroughCopy("favicon.svg");
   eleventyConfig.addPassthroughCopy("robots.txt");
   // Article covers keep a stable URL for og:image.

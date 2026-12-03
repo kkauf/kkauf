@@ -1,0 +1,4 @@
+# Old URLs that Google still crawls (Search Console 404 report, 2026-12-03)
+/blog /writing/ 301
+/blog/* /writing/ 301
+/files/20241031%20CV%20KK.pdf /files/konstantin-kaufmann-cv.pdf 301
