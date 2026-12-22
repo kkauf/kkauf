@@ -184,8 +184,8 @@
             <div class="about-text">
                 <h2 id="about-heading" class="section-title">About</h2>
                 <p class="lead">I am a Head of Product with nine years in payments, fintech, healthcare and B2B platforms. I own discovery, scope and delivery for teams that build with AI coding agents, and I set the quality, security and compliance bar they ship against.</p>
-                <p>Since 2025 I have built and run OneSomatic, a live product that handles payments, booking, video and sensitive client data. Every push runs automated tests, and a security audit runs every day.</p>
-                <p>Before that, I was Head of Academy at the Franklin Institute of Applied Sciences in Germany and Lead Product Manager at Hier Foods. At Urban Sports Club I owned member payments and partner payouts. My team cut payment-related fraud 92% in four months, saving over €2.2M (about $2.5M) a year.</p>
+                <p>Since 2025 I have built and run OneSomatic, a live product that handles payments, booking, video and sensitive client data. It ships behind automated tests and daily automated checks on database permissions.</p>
+                <p>Before that, I was Head of Academy at the Franklin Institute of Applied Sciences in Germany and Lead Product Manager at Hier Foods. At Urban Sports Club I owned member payments and partner payouts. My team cut payment-related fraud costs by over 90% during my tenure.</p>
                 <p>I started at N26 in customer service and was promoted four times in two years, to Product Owner for cards and payments. There I launched Apple Pay and Google Pay across 10+ European markets for 3M+ users.</p>
             </div>
             <dl class="facts">
@@ -252,13 +252,12 @@
             <div class="os-grid">
                 <div class="os-main">
                     <p class="lead">OneSomatic is the home of somatic practice: a verified directory and practice software for somatic practitioners. It started in Germany in June 2025 as Kaufmann Health, where practitioners use it for booking, video sessions, invoicing and payments. In the US, the directory is live at onesomatic.com, and the practice tools come next.</p>
-                    <p class="os-numbers" id="os-numbers">More than 350 clients and 50 practitioners signed up, with 44 verified practitioner profiles and more than 150 client bookings since Jan 2026.</p>
-                    <p>I built it with AI agents, with about 7,000 commits since August 2025.</p>
+                    <p>I built it with AI coding agents, with more than 13,000 commits from Aug 2025 to Dec 2026.</p>
                     <p class="os-links"><a href="https://www.onesomatic.com" target="_blank" rel="noopener">onesomatic.com</a> <a href="https://www.onesomatic.com/practitioners" target="_blank" rel="noopener">Practitioner directory</a></p>
                 </div>
                 <div class="os-detail">
                     <h3>Security</h3>
-                    <p>The platform processes health data under GDPR, so I put a lot of effort into access rules and security. Every table and storage bucket carries a data classification, enforced by a failing CI test. Row-level security, grants and SECURITY DEFINER functions in Postgres are audited daily and on every change to a migration. Each push runs a test suite in GitHub Actions and deploys only when it passes. Payments go through Stripe Connect, and for scheduling we use a self-hosted Cal.com instance. This way I rely on externally audited software for the critical flows.</p>
+                    <p>The platform processes health data under GDPR, so I put a lot of effort into access rules and security. A CI test fails when a table in the main database schema, or a storage bucket created in a migration, has no data classification. Every day, an automated check looks for risky write policies, grants and SECURITY DEFINER functions in the production database. It runs again when a pull request changes a migration. Changes run through an automated test suite in GitHub Actions before they reach production. Payments go through Stripe Connect, and for scheduling we use a self-hosted Cal.com instance.</p>
                     <h3>Data</h3>
                     <p>My strong preference is for decisions to be data-informed wherever possible. I query the production data directly and track search demand through Google Search Console.</p>
                     <h3>Product</h3>
@@ -325,7 +324,7 @@
                         <p class="entry-org">Urban Sports Club. Sports subscription platform across Europe.</p>
                         <ul>
                             <li>Owned member payments and partner payouts across the Urban Sports Club and OneFit brands.</li>
-                            <li>Led the team that cut payment-related fraud 92% in four months, saving over €2.2M (about $2.5M) a year. With Finance, we built dunning emails, a collections process and automatic cancellation.</li>
+                            <li>Led the team that cut payment-related fraud costs by over 90% during my tenure. With Finance, we built dunning emails, a collections process and automatic cancellation.</li>
                             <li>Led three product teams with 2 product managers and 12 engineers: partner management, payments and payouts, and the platform. Introduced OKRs and supported the due diligence for an investor round. Promoted from Senior Product Manager in Jun 2021.</li>
                             <li>Led the Platform tribe: moved from AWS to Google Cloud, introduced microservices and upgraded legacy frameworks used by 6+ engineering teams, including an unsupported PHP version. Oversaw site reliability.</li>
                             <li>Led the redesign of partner management after the merger with OneFit: an internal tool and a self-service portal for partners.</li>
@@ -356,7 +355,7 @@
                         <ul>
                             <li>Promoted four times in two years, from customer service to Product Owner.</li>
                             <li>Led card lifecycle and transaction processing for 3M+ users, including major production incidents. Grew the team from 3 to 14 people.</li>
-                            <li>Launched Apple Pay and Google Pay across 10+ European markets. Made card processing multi-currency for the UK and US expansion. Ensured PSD2 and GDPR compliance.</li>
+                            <li>Launched Apple Pay and Google Pay across 10+ European markets. Made card processing multi-currency for the UK and US expansion. Worked on PSD2 and GDPR requirements for card payments.</li>
                             <li>Worked daily with Mastercard and its card processor in Warsaw, and with Apple and Google. Helped choose partners for the UK and US launches, including Visa as the US card network.</li>
                             <li>Led the redesign of the card home in the N26 app, from user interviews and a design sprint to usability tests, through launch.</li>
                         </ul>
