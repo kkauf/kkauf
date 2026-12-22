@@ -2,7 +2,7 @@
 
 AI Product Lead | Payments and fintech.
 
-- **Urban Sports Club**, Lead Product Manager, 2020 - 2022: cut payment-related fraud 92% in four months, saving over EUR 2.2M (about $2.5M) a year.
+- **Urban Sports Club**, Lead Product Manager, 2020 - 2022: cut payment-related fraud costs by over 90% during my tenure.
 - **N26**, Product Owner, Cards and Payments, 2017 - 2019: led product for card payments for more than 3 million users and launched Apple Pay and Google Pay across European markets.
 - **[OneSomatic](https://onesomatic.com)**, Founder, since 2025: a verified directory and practice software for somatic practitioners. Practitioners in Germany use it for booking, video sessions, invoicing and payments. I built it with AI coding agents.
 
